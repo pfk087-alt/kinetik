@@ -1,0 +1,203 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: #070a0e;
+  --volt: #c8ff3d;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-zinc-100 antialiased;
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+::selection {
+  background: #c8ff3d;
+  color: #0b0f14;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+::-webkit-scrollbar-thumb {
+  background: #26313e;
+  border-radius: 999px;
+  border: 2px solid #0b0f14;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4756;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-8;
+  }
+
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold uppercase tracking-[0.28em] text-volt;
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-[-0.035em];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-volt text-ink-950 hover:bg-volt-400 hover:shadow-glow active:scale-[0.99];
+  }
+
+  .btn-dark {
+    @apply btn bg-ink-950 text-white border border-white/15 hover:border-white/30 hover:bg-ink-800;
+  }
+
+  .btn-secondary {
+    @apply btn border border-white/15 bg-white/[0.03] text-white hover:border-white/30 hover:bg-white/[0.06];
+  }
+
+  .btn-ghost {
+    @apply btn text-zinc-300 hover:bg-white/5 hover:text-white;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/[0.08] bg-white/[0.025];
+  }
+
+  .panel {
+    @apply rounded-3xl border border-white/[0.08] bg-ink-900/80 p-6 md:p-8;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-950/70 px-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-volt/60 focus:ring-2 focus:ring-volt/15 disabled:opacity-50;
+  }
+
+  .textarea {
+    @apply input min-h-[110px] resize-y;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400;
+  }
+
+  .select {
+    @apply input appearance-none bg-[length:16px] bg-[right_14px_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white;
+  }
+
+  .chip-active {
+    @apply border-volt/60 bg-volt/10 text-volt;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em];
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-white/[0.08];
+  }
+
+  .admin-table {
+    @apply w-full min-w-[760px] border-collapse text-left text-sm;
+  }
+
+  .admin-table th {
+    @apply border-b border-white/[0.08] bg-white/[0.03] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500;
+  }
+
+  .admin-table td {
+    @apply border-b border-white/[0.05] px-4 py-3.5 align-middle text-zinc-300;
+  }
+
+  .admin-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .admin-table tbody tr:hover {
+    @apply bg-white/[0.02];
+  }
+
+  .link-muted {
+    @apply text-zinc-400 underline decoration-white/20 decoration-1 underline-offset-4 transition hover:text-white hover:decoration-volt;
+  }
+
+  .field-error {
+    @apply mt-1 text-xs text-red-400;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-white/[0.06];
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse at 50% 35%, black 20%, transparent 78%);
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 62% 38%, rgba(200, 255, 61, 0.17), transparent 54%);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+  color: transparent;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.08s;
+}
+.animate-delay-2 {
+  animation-delay: 0.16s;
+}
+.animate-delay-3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
