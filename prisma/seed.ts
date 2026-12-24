@@ -224,7 +224,13 @@ const demoOrders = [
 
 async function main() {
   const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@kinetik.com").toLowerCase();
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin123!";
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminPassword) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD no está definida: el seed no crea el admin sin una contraseña explícita. " +
+        "Defínela en el entorno (ver .env.example) y vuelve a ejecutar el seed."
+    );
+  }
   const admin = await prisma.user.upsert({
     where: { email: adminEmail },
     create: {
@@ -235,17 +241,23 @@ async function main() {
     },
     update: { role: "ADMIN" },
   });
+  void admin;
 
-  await prisma.user.upsert({
-    where: { email: "demo@kinetik.com" },
-    create: {
-      email: "demo@kinetik.com",
-      name: "Cliente Demo",
-      passwordHash: await bcrypt.hash("Demo1234!", 12),
-      role: "CUSTOMER",
-    },
-    update: {},
-  });
+  // Cuenta demo: solo se crea si SEED_DEMO_PASSWORD está definida.
+  // En producción la recomendación es no definirla (la cuenta demo no existirá).
+  const demoPassword = process.env.SEED_DEMO_PASSWORD;
+  if (demoPassword) {
+    await prisma.user.upsert({
+      where: { email: "demo@kinetik.com" },
+      create: {
+        email: "demo@kinetik.com",
+        name: "Cliente Demo",
+        passwordHash: await bcrypt.hash(demoPassword, 12),
+        role: "CUSTOMER",
+      },
+      update: {},
+    });
+  }
 
   for (const product of products) {
     const data = {
@@ -307,9 +319,13 @@ async function main() {
     update: {},
   });
 
-  const demoUser = await prisma.user.findUnique({ where: { email: "demo@kinetik.com" } });
+  // Pedidos demo: solo se crean con SEED_DEMO_DATA="true" (pensado para local).
+  // Por defecto (variable ausente) no se crea ningún pedido ficticio.
+  const seedDemoData = process.env.SEED_DEMO_DATA === "true";
+  if (seedDemoData) {
+    const demoUser = await prisma.user.findUnique({ where: { email: "demo@kinetik.com" } });
 
-  for (const demo of demoOrders) {
+    for (const demo of demoOrders) {
     const existing = await prisma.order.findUnique({ where: { orderNumber: demo.orderNumber } });
     if (existing) continue;
     const createdAt = new Date(Date.now() - demo.daysAgo * 24 * 60 * 60 * 1000);
@@ -415,12 +431,15 @@ async function main() {
         },
       });
     }
+    }
   }
 
+  // Resumen sin credenciales: nunca se imprimen contraseñas en consola.
   console.log("Seed completado");
-  console.log(`Admin: ${adminEmail} / ${adminPassword}`);
-  console.log("Cliente demo: demo@kinetik.com / Demo1234!");
+  console.log(`Admin: ${adminEmail}`);
+  console.log(demoPassword ? "Cuenta demo: demo@kinetik.com (creada)" : "Cuenta demo: no creada (sin SEED_DEMO_PASSWORD)");
   console.log(`Productos: ${products.length}`);
+  console.log(`Pedidos demo: ${seedDemoData ? demoOrders.length : 0}`);
 }
 
 main()
