@@ -1,14 +1,15 @@
 // KINETIK — Prisma schema
-// Default local provider is SQLite for a zero-dependency, fully functional dev setup.
-// For production, switch `provider` to "postgresql" and set DATABASE_URL (see README).
+// Provider: PostgreSQL. En local se usa una base Postgres local o una rama
+// (branch) de desarrollo de Neon; en producción, Neon (ver README y .env.example).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
